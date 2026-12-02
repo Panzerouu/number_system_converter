@@ -29,18 +29,22 @@ def digit_conversion(number, fromBase):
         cnt += 1
     return binary_number
 
+def main():
+    number = input("Введите число: ")
+    fromBase = int(input("Из какой системы счисления? (2/8/10/16): "))
+    toBase = int(input("В какую систему перевести? (2/8/10/16): "))
 
-number = input("Введите число: ")
-fromBase = int(input("Из какой системы счисления? (2/8/10/16): "))
-toBase = int(input("В какую систему перевести? (2/8/10/16): "))
-
-if fromBase == 10:
-    result = binary_conversion(number, toBase)
-elif fromBase in [2, 8, 16] and toBase == 10:
-    result = digit_conversion(number, fromBase)
-else:
-    pre_result = digit_conversion(number, fromBase)
-    result = binary_conversion(pre_result, toBase)
+    if fromBase == 10:
+        result = binary_conversion(number, toBase)
+    elif fromBase in [2, 8, 16] and toBase == 10:
+        result = digit_conversion(number, fromBase)
+    else:
+        pre_result = digit_conversion(number, fromBase)
+        result = binary_conversion(pre_result, toBase)
 
 
-print(f"{number} ({fromBase}) → {result} ({toBase})")
+    print(f"{number} ({fromBase}) → {result} ({toBase})")
+
+
+if __name__ == "__main__":
+    main()
