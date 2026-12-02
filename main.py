@@ -30,20 +30,48 @@ def digit_conversion(number, fromBase):
     return binary_number
 
 def main():
-    number = input("Введите число: ")
-    fromBase = int(input("Из какой системы счисления? (2/8/10/16): "))
-    toBase = int(input("В какую систему перевести? (2/8/10/16): "))
+    while True:
+        try:
+            number = input("Введите число: ")
+            fromBase = int(input("Из какой системы счисления? (2/8/10/16): "))
+            toBase = int(input("В какую систему перевести? (2/8/10/16): "))
 
-    if fromBase == 10:
-        result = binary_conversion(number, toBase)
-    elif fromBase in [2, 8, 16] and toBase == 10:
-        result = digit_conversion(number, fromBase)
-    else:
-        pre_result = digit_conversion(number, fromBase)
-        result = binary_conversion(pre_result, toBase)
+            symbols = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9',
+                        'A', 'B', 'C', 'D', 'E', 'F']
+            VALID_BASES = (2, 8, 10, 16)
+            flag = False
 
+            for char in number:
+                if (fromBase in VALID_BASES and
+                    char in symbols[:fromBase]
+                ):
+                    continue
+                else:
+                    print("Введено некорректное число")
+                    flag = True
+                    break
 
-    print(f"{number} ({fromBase}) → {result} ({toBase})")
+            if flag:
+                continue
+
+            if (fromBase not in VALID_BASES or
+                toBase not in VALID_BASES
+            ):
+                print("Введена некорректная система счисления")
+                continue
+
+            if fromBase == 10:
+                result = binary_conversion(number, toBase)
+            elif fromBase in [2, 8, 16] and toBase == 10:
+                result = digit_conversion(number, fromBase)
+            else:
+                pre_result = digit_conversion(number, fromBase)
+                result = binary_conversion(pre_result, toBase)
+
+            print(f"{number} ({fromBase}) → {result} ({toBase})")
+            break
+        except ValueError:
+            print("Систему счисления только в числах")
 
 
 if __name__ == "__main__":
